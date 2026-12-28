@@ -281,6 +281,40 @@ body{font-family:var(--font);color:var(--text);min-height:100vh;overflow-x:hidde
 .jt-sel.pipe-lost{color:#c0503f}
 .jt-sel.pipe-won{color:#4c6147}
 .jt input[type=checkbox]{accent-color:var(--teal);width:15px;height:15px;cursor:pointer}
+/* ── Baby tab ── */
+.baby-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(250,228,228,0.55),rgba(236,240,250,0.55));border:1px solid var(--glass-border);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:var(--glass-shadow)}
+.baby-hero .bh-week{font-family:var(--serif);font-size:2.4rem;font-weight:600;color:var(--black);line-height:1}
+.baby-hero .bh-main{flex:1;min-width:160px}
+.baby-hero .bh-sub{font-size:0.82rem;color:var(--text-muted);margin-top:6px}
+.baby-hero .bh-fruit{font-size:0.78rem;color:var(--text-secondary);margin-top:3px}
+.baby-hero .bh-count{text-align:right}
+.baby-hero .bh-count .n{font-family:var(--serif);font-size:1.9rem;font-weight:600;color:var(--black);line-height:1}
+.baby-hero .bh-count .l{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);margin-top:4px}
+.tri-badge{display:inline-block;font-size:0.58rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:rgba(26,26,26,0.08);color:var(--text-secondary);vertical-align:middle;margin-left:4px}
+.baby-setup{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--glass-bg);border:1px dashed var(--glass-border);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px}
+.baby-setup label{font-size:0.72rem;color:var(--text-muted);font-weight:600}
+.baby-setup input[type=date]{border:1px solid var(--glass-border);background:#fff;border-radius:8px;padding:7px 10px;font-family:var(--font);font-size:0.8rem;color:var(--text)}
+.baby-sec{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--black);margin:26px 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.baby-sec .hint{font-family:var(--font);font-size:0.6rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-faint)}
+.baby-note{font-size:0.75rem;color:var(--text-muted);margin:-2px 0 10px;line-height:1.5}
+.bb-chkrow{display:flex;align-items:center;gap:11px;padding:9px 4px;border-bottom:1px solid rgba(28,27,27,0.04)}
+.bb-chkrow:last-child{border-bottom:none}
+.bb-box{width:19px;height:19px;border-radius:5px;border:2px solid rgba(28,27,27,0.18);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:#fff;transition:all .15s}
+.bb-box.on{background:var(--teal);border-color:var(--teal)}
+.bb-chkrow .bb-txt{flex:1;font-size:0.82rem;color:var(--text)}
+.bb-chkrow.done .bb-txt{text-decoration:line-through;color:var(--text-faint)}
+.bb-del{color:var(--text-faint);cursor:pointer;font-size:1rem;padding:0 6px;opacity:0.5}
+.bb-del:hover{opacity:1;color:#c0503f}
+.bb-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.bb-pill{font-size:0.56rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 8px;border-radius:20px;background:rgba(26,26,26,0.07);color:var(--text-muted)}
+.name-vote{display:inline-flex;gap:4px}
+.name-vote button{width:26px;height:24px;border-radius:6px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.5);cursor:pointer;font-size:0.72rem;transition:all .15s}
+.name-vote button.on{background:var(--teal);color:var(--on-accent);border-color:var(--teal)}
+.runway-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.runway-stat{text-align:center;padding:16px 10px}
+.runway-stat .v{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--black)}
+.runway-stat .l{font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);margin-top:5px}
+.runway-in{border:1px solid var(--glass-border);background:#fff;border-radius:8px;padding:7px 10px;font-family:var(--font);font-size:0.82rem;color:var(--text);width:120px}
 .addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .addon-card{display:flex;flex-direction:column}
 .addon-list{display:flex;flex-direction:column;gap:5px;margin:10px 0}
@@ -476,6 +510,7 @@ select.form-input{cursor:pointer;background:#1a1a1a}
     </div>
     <nav class="sidebar-nav">
       <div class="nav-item active" data-tab="finances-snapshot"><span class="nav-icon">◑</span><span>Finances Snapshot</span></div>
+      <div class="nav-item" data-tab="baby"><span class="nav-icon">👶</span><span>Baby</span></div>
       <div class="nav-item" data-tab="calendar"><span class="nav-icon">▤</span><span>Calendar</span></div>
       <div class="nav-item" data-tab="clients"><span class="nav-icon">▦</span><span>Client Database</span></div>
       <div class="nav-item" data-tab="sydney"><span class="nav-icon">✈</span><span>Sydney Meetings</span></div>
@@ -835,6 +870,15 @@ select.form-input{cursor:pointer;background:#1a1a1a}
       <div class="metrics-grid" id="props-stats"></div>
       <div id="props-grid"></div>
       <button class="add-brand-btn" style="margin-top:14px" onclick="propAdd()">+ Add property</button>
+    </div>
+
+    <!-- ═══ BABY TAB ═══ -->
+    <div class="tab-panel" id="tab-baby">
+      <div class="section-header">
+        <h2>Baby</h2>
+      </div>
+      <p class="section-lead">Your pregnancy at a glance — countdown, milestones and appointments, plus the creator &amp; business side: content ideas, baby brand deals, and a maternity-leave runway tied to your income.</p>
+      <div id="baby-content"></div>
     </div>
 
   </main>
@@ -3362,6 +3406,248 @@ function _seedPipeline(){
     renderPipeline();
   }catch(e){ console.warn('pipeline seed failed',e); }
 }
+// ════════════════════════════════════════
+// BABY  (single state blob: dom_baby)
+// ════════════════════════════════════════
+function _babyDefault(){
+  const mk=(a)=>a.map((t,i)=>({id:'seed-'+i+'-'+Math.floor(Math.random()*1e6),text:t,done:false}));
+  return {
+    dueDate:'', nickname:'', announced:false,
+    announcePlan:{platforms:'',date:'',note:''},
+    leave:{target:null,monthly:null,weeks:null,start:''},
+    milestones:[
+      ['Dating scan','','',false],['12-week scan','','',false],['Gender reveal','','',false],
+      ['20-week anatomy scan','','',false],['Glucose test','','',false],['Baby shower','','',false],
+      ['Nursery ready','','',false],['Hospital bag packed','','',false]
+    ].map((r,i)=>({id:'ms-seed-'+i,text:r[0],date:'',done:false})),
+    appts:[],
+    content:[
+      ['Pregnancy announcement reel','1','idea'],['Bump update series','any','idea'],
+      ['"What I wish I knew" / first trimester','1','idea'],['Hospital bag flatlay','3','idea'],
+      ['Nursery tour','3','idea'],['Maternity try-on haul','2','idea']
+    ].map((r,i)=>({id:'ct-seed-'+i,text:r[0],tri:r[1],status:r[2],note:''})),
+    gifting:[], journal:[], budget:[], registry:[], names:[],
+    hospitalBag:mk(['Medicare card + ID','Maternity notes / hospital paperwork','Comfy robe + socks','2× nightie / sleep tops','Going-home outfit','Toiletries + lip balm','Phone + long charger cable','Snacks + water bottle','Nursing bras','Maternity pads']),
+    babyBag:mk(['3× onesies / bodysuits','Swaddle / wrap','Newborn nappies','Going-home outfit','Muslin wraps','Baby blanket','Scratch mittens + hat']),
+    toBuy:mk(['Pram / stroller','Car seat','Cot + mattress','Change table','Baby monitor'])
+  };
+}
+function _baby(){ try{const r=localStorage.getItem('dom_baby'); return r?JSON.parse(r):_babyDefault();}catch(e){return _babyDefault();} }
+function _saveBaby(b){ return _safeSet('dom_baby',JSON.stringify(b)); }
+function _seedBaby(){ try{ if(localStorage.getItem('dom_baby')==null){ localStorage.setItem('dom_baby',JSON.stringify(_babyDefault())); } }catch(e){} renderBaby(); }
+function _babyList(b,k){ if(!Array.isArray(b[k]))b[k]=[]; return b[k]; }
+function babySet(f,v){ const b=_baby(); b[f]=v; _saveBaby(b); renderBaby(); }
+function babyPlanSet(f,v){ const b=_baby(); b.announcePlan=b.announcePlan||{}; b.announcePlan[f]=v; _saveBaby(b); }
+function babyLeaveSet(f,v){ const b=_baby(); b.leave=b.leave||{}; b.leave[f]=(f==='start'?v:(v===''?null:parseFloat(v))); _saveBaby(b); renderBaby(); }
+function babyAdd(k,extra){ const b=_baby(); const id=k+'-'+Date.now()+'-'+Math.floor(Math.random()*1000); _babyList(b,k).push(Object.assign({id},extra||{})); _saveBaby(b); renderBaby(); }
+function babyEdit(k,id,f,v){ const b=_baby(); const it=_babyList(b,k).find(x=>x.id===id); if(!it)return; it[f]=v; _saveBaby(b); }            // text — no re-render
+function babyEditR(k,id,f,v){ const b=_baby(); const it=_babyList(b,k).find(x=>x.id===id); if(!it)return; it[f]=v; _saveBaby(b); renderBaby(); }  // date/select
+function babyEditN(k,id,f,v){ const b=_baby(); const it=_babyList(b,k).find(x=>x.id===id); if(!it)return; it[f]=(v===''?null:parseFloat(v)); _saveBaby(b); renderBaby(); }
+function babyToggle(k,id,f){ const b=_baby(); const it=_babyList(b,k).find(x=>x.id===id); if(!it)return; it[f]=!it[f]; _saveBaby(b); renderBaby(); }
+function babyDel(k,id){ const b=_baby(); b[k]=_babyList(b,k).filter(x=>x.id!==id); _saveBaby(b); renderBaby(); }
+const _BABY_FRUIT={4:'poppy seed',5:'sesame seed',6:'lentil',7:'blueberry',8:'raspberry',9:'green olive',10:'kumquat',11:'fig',12:'lime',13:'lemon',14:'peach',15:'apple',16:'avocado',17:'pomegranate',18:'bell pepper',19:'mango',20:'banana',21:'carrot',22:'spaghetti squash',23:'grapefruit',24:'corn cob',25:'cauliflower',26:'head of lettuce',27:'cucumber',28:'eggplant',29:'butternut squash',30:'cabbage',31:'coconut',32:'jicama',33:'pineapple',34:'cantaloupe',35:'honeydew melon',36:'romaine lettuce',37:'winter melon',38:'leek',39:'mini watermelon',40:'small pumpkin'};
+function _babyFruit(w){ if(w<4)return 'poppy seed'; if(w>40)return 'fully cooked 💕'; let k=Math.min(40,w); while(k>=4&&!_BABY_FRUIT[k])k--; return _BABY_FRUIT[k]||''; }
+function _babyWeekInfo(due){
+  if(!due)return null; const d=new Date(due+'T00:00:00'); if(isNaN(d))return null;
+  const today=new Date(); today.setHours(0,0,0,0);
+  const daysToGo=Math.round((d-today)/86400000);
+  const lmp=new Date(d); lmp.setDate(lmp.getDate()-280);
+  let week=Math.floor((today-lmp)/86400000/7); if(week<0)week=0; if(week>42)week=42;
+  const tri=week<=13?1:week<=27?2:3;
+  return {daysToGo,week,tri,fruit:_babyFruit(week)};
+}
+function _triWord(t){ return t===1?'First trimester':t===2?'Second trimester':'Third trimester'; }
+function renderBaby(){
+  const el=document.getElementById('baby-content'); if(!el)return;
+  const b=_baby();
+  const wi=_babyWeekInfo(b.dueDate);
+  let h='';
+  // ── Hero / setup ──
+  if(wi){
+    const dueFmt=new Date(b.dueDate+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'long',year:'numeric'});
+    const countTxt=wi.daysToGo>0?wi.daysToGo:wi.daysToGo===0?'Today!':'—';
+    h+='<div class="baby-hero">'
+      +'<div class="bh-main"><div class="bh-week">Week '+wi.week+'<span class="tri-badge">'+_triWord(wi.tri)+'</span></div>'
+      +'<div class="bh-sub">'+(b.nickname?'Baby '+_esc(b.nickname)+' · ':'')+'due '+dueFmt+'</div>'
+      +'<div class="bh-fruit">About the size of a <b>'+wi.fruit+'</b> 🍼</div></div>'
+      +'<div class="bh-count"><div class="n">'+(wi.daysToGo>0?wi.daysToGo:'🎉')+'</div><div class="l">'+(wi.daysToGo>0?'days to go':'she\'s due!')+'</div></div>'
+      +'</div>';
+    h+='<div class="baby-setup">'
+      +'<label>Due date <input type="date" value="'+_esc(b.dueDate)+'" onchange="babySet(\'dueDate\',this.value)"></label>'
+      +'<label>Nickname <input class="runway-in" style="width:130px" value="'+_esc(b.nickname||'')+'" placeholder="optional" onchange="babySet(\'nickname\',this.value)"></label>'
+      +'<label style="display:flex;align-items:center;gap:7px;cursor:pointer" onclick="babySet(\'announced\','+(!b.announced)+')"><span class="bb-box'+(b.announced?' on':'')+'">'+(b.announced?'✓':'')+'</span> Announced publicly</label>'
+      +'</div>';
+  } else {
+    h+='<div class="baby-setup" style="flex-direction:column;align-items:flex-start;gap:8px">'
+      +'<div style="font-family:var(--serif);font-size:1.2rem;color:var(--black)">Congratulations 🎉 Let\'s set this up</div>'
+      +'<div class="baby-note" style="margin:0">Pop in your due date and the whole countdown, week tracker and size guide come to life.</div>'
+      +'<label>Due date <input type="date" value="" onchange="babySet(\'dueDate\',this.value)"></label>'
+      +'</div>';
+  }
+  // ── Milestones ──
+  h+='<div class="baby-sec">Milestones <span class="hint">'+b.milestones.filter(m=>m.done).length+'/'+b.milestones.length+' done</span></div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:40px"></th><th style="width:45%">Milestone</th><th style="width:30%">Date</th><th></th><th style="width:30px"></th></tr></thead><tbody>';
+  b.milestones.slice().sort((a,c)=>{const x=a.date||'9999',y=c.date||'9999';return x<y?-1:x>y?1:0;}).forEach(m=>{
+    h+='<tr><td><div class="bb-box'+(m.done?' on':'')+'" style="margin:0 auto" onclick="babyToggle(\'milestones\',\''+m.id+'\',\'done\')">'+(m.done?'✓':'')+'</div></td>'
+      +'<td><input class="jt-in'+(m.done?'" style="text-decoration:line-through;color:var(--text-faint)':'')+'" value="'+_esc(m.text||'')+'" placeholder="Milestone" onchange="babyEdit(\'milestones\',\''+m.id+'\',\'text\',this.value)"></td>'
+      +'<td><input class="jt-in" type="date" value="'+_esc(m.date||'')+'" onchange="babyEditR(\'milestones\',\''+m.id+'\',\'date\',this.value)"></td><td></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyDel(\'milestones\',\''+m.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="babyAdd(\'milestones\',{text:\'\',date:\'\',done:false})">+ Add milestone</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── Appointments ──
+  h+='<div class="baby-sec">Appointments</div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:32%">Appointment</th><th style="width:16%">Date</th><th style="width:12%">When</th><th>Notes</th><th style="width:30px"></th></tr></thead><tbody>';
+  const appts=b.appts.slice().sort((a,c)=>{const x=a.date||'9999',y=c.date||'9999';return x<y?-1:x>y?1:0;});
+  if(!appts.length) h+='<tr><td colspan="5" style="text-align:center;color:var(--text-faint);padding:14px">No appointments yet — add scans &amp; checkups.</td></tr>';
+  appts.forEach(a=>{ const dl=_followDaysLeft(a.date); let when='—',col='var(--text-faint)';
+    if(dl!=null){ if(dl<0){when=(-dl)+'d ago';col='var(--text-faint)';} else if(dl===0){when='Today';col='#b8863b';} else if(dl<=7){when='In '+dl+'d';col='#b8863b';} else {when='In '+dl+'d';col='var(--text-muted)';} }
+    h+='<tr><td><input class="jt-in" value="'+_esc(a.text||'')+'" placeholder="e.g. 20-week scan" onchange="babyEdit(\'appts\',\''+a.id+'\',\'text\',this.value)"></td>'
+      +'<td><input class="jt-in" type="date" value="'+_esc(a.date||'')+'" onchange="babyEditR(\'appts\',\''+a.id+'\',\'date\',this.value)"></td>'
+      +'<td style="color:'+col+';font-weight:600;font-size:0.72rem">'+when+'</td>'
+      +'<td><textarea class="jt-ta" rows="1" placeholder="—" oninput="_grow(this)" onchange="babyEdit(\'appts\',\''+a.id+'\',\'note\',this.value)">'+_esc(a.note||'')+'</textarea></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyDel(\'appts\',\''+a.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="babyAdd(\'appts\',{text:\'\',date:\'\',note:\'\'})">+ Add appointment</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── Maternity-leave runway ──
+  const biz=(typeof _businessIncomeStats==='function')?_businessIncomeStats():{yearInc:0};
+  let camBrought=0; try{_camMonthly().forEach(r=>camBrought+=r.broughtNet);}catch(e){}
+  const lv=b.leave||{}; const banked=biz.yearInc||0;
+  const target=parseFloat(lv.target)||0, monthly=parseFloat(lv.monthly)||0, weeks=parseFloat(lv.weeks)||0;
+  const gap=Math.max(0,target-banked); const pctT=target?Math.min(100,banked/target*100):0;
+  const runwayMonths=monthly>0?banked/monthly:null;
+  const startDays=lv.start?_followDaysLeft(lv.start):null;
+  h+='<div class="baby-sec">Maternity-leave runway <span class="hint">tied to your tax-year income</span></div>';
+  h+='<div class="baby-note">Banked = confirmed/invoiced income this tax year (from July). Set how much you want behind you and your monthly costs to see how long you can take off — and how much Cam keeps bringing in while you\'re out.</div>';
+  h+='<div class="card" style="padding:20px">';
+  h+='<div class="baby-setup" style="margin:0 0 16px;border-style:solid;background:transparent;padding:0;border:none">'
+    +'<label>Buffer target $ <input class="runway-in" inputmode="decimal" value="'+(lv.target!=null?lv.target:'')+'" placeholder="e.g. 60000" onchange="babyLeaveSet(\'target\',this.value)"></label>'
+    +'<label>Monthly costs $ <input class="runway-in" inputmode="decimal" value="'+(lv.monthly!=null?lv.monthly:'')+'" placeholder="e.g. 7000" onchange="babyLeaveSet(\'monthly\',this.value)"></label>'
+    +'<label>Weeks off <input class="runway-in" style="width:80px" inputmode="decimal" value="'+(lv.weeks!=null?lv.weeks:'')+'" placeholder="12" onchange="babyLeaveSet(\'weeks\',this.value)"></label>'
+    +'<label>Leave starts <input type="date" value="'+_esc(lv.start||'')+'" onchange="babyLeaveSet(\'start\',this.value)"></label>'
+    +'</div>';
+  h+='<div class="runway-grid">'
+    +'<div class="card runway-stat"><div class="v">'+fmtMoney(banked)+'</div><div class="l">Banked · tax year</div></div>'
+    +'<div class="card runway-stat"><div class="v">'+(target?fmtMoney(target):'—')+'</div><div class="l">Buffer target</div></div>'
+    +'<div class="card runway-stat"><div class="v" style="color:'+(gap>0?'#b8863b':'#4c6147')+'">'+(target?(gap>0?fmtMoney(gap):'Reached ✓'):'—')+'</div><div class="l">'+(gap>0?'Still to bank':'Target met')+'</div></div>'
+    +'<div class="card runway-stat"><div class="v">'+(runwayMonths!=null?runwayMonths.toFixed(1):'—')+'</div><div class="l">Months of runway</div></div>'
+    +'<div class="card runway-stat"><div class="v">'+(startDays!=null?(startDays>0?Math.round(startDays/7):0):'—')+'</div><div class="l">Weeks until leave</div></div>'
+    +'</div>';
+  if(target){ h+='<div class="goal-track" style="margin-top:4px"><div class="goal-fill" style="width:'+pctT.toFixed(1)+'%"></div></div>'
+    +'<div class="goal-sub">'+pctT.toFixed(0)+'% of your buffer target banked</div>'; }
+  if(weeks>0&&monthly>0){ const need=monthly*(weeks/4.345); h+='<div class="baby-note" style="margin-top:10px">To cover <b>'+weeks+' weeks</b> at '+fmtMoney(monthly)+'/mo you\'ll want about <b>'+fmtMoney(need)+'</b> set aside.</div>'; }
+  if(camBrought>0){ h+='<div class="baby-note" style="margin-top:6px;color:#4c6147">💪 Cam has already brought in <b>'+fmtMoney(camBrought)+'</b> net this year — income that can keep flowing while you\'re on leave.</div>'; }
+  h+='</div>';
+  // ── Baby content ideas ──
+  h+='<div class="baby-sec">Baby content ideas <span class="hint">for your grid</span></div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:40%">Idea</th><th style="width:14%">Trimester</th><th style="width:14%">Status</th><th>Notes</th><th style="width:30px"></th></tr></thead><tbody>';
+  b.content.forEach(c=>{
+    const triO=[['1','1st'],['2','2nd'],['3','3rd'],['any','Any']].map(o=>'<option value="'+o[0]+'"'+(c.tri===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+    const stO=[['idea','Idea'],['filming','Filming'],['posted','Posted']].map(o=>'<option value="'+o[0]+'"'+(c.status===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+    const stC=c.status==='posted'?'pipe-won':c.status==='filming'?'st-to-invoice':'';
+    h+='<tr><td><input class="jt-in" value="'+_esc(c.text||'')+'" placeholder="Content idea" onchange="babyEdit(\'content\',\''+c.id+'\',\'text\',this.value)"></td>'
+      +'<td><select class="jt-in jt-sel" onchange="babyEditR(\'content\',\''+c.id+'\',\'tri\',this.value)">'+triO+'</select></td>'
+      +'<td><select class="jt-in jt-sel '+stC+'" onchange="babyEditR(\'content\',\''+c.id+'\',\'status\',this.value)">'+stO+'</select></td>'
+      +'<td><textarea class="jt-ta" rows="1" placeholder="—" oninput="_grow(this)" onchange="babyEdit(\'content\',\''+c.id+'\',\'note\',this.value)">'+_esc(c.note||'')+'</textarea></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyDel(\'content\',\''+c.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="babyAdd(\'content\',{text:\'\',tri:\'any\',status:\'idea\',note:\'\'})">+ Add idea</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── Announcement planner (only if not announced yet) ──
+  if(!b.announced){
+    const ap=b.announcePlan||{};
+    h+='<div class="baby-sec">Announcement planner</div>';
+    h+='<div class="card" style="padding:20px"><div class="baby-note" style="margin-top:0">Plan the reveal before you go public — toggle "Announced" up top once it\'s live.</div>'
+      +'<div class="baby-setup" style="margin:0;border:none;background:transparent;padding:0">'
+      +'<label>Platforms <input class="runway-in" style="width:200px" value="'+_esc(ap.platforms||'')+'" placeholder="IG, TikTok, Substack…" onchange="babyPlanSet(\'platforms\',this.value)"></label>'
+      +'<label>Planned date <input type="date" value="'+_esc(ap.date||'')+'" onchange="babyPlanSet(\'date\',this.value)"></label>'
+      +'</div>'
+      +'<textarea class="jt-ta" rows="2" style="margin-top:12px;border:1px solid var(--glass-border);background:#fff;border-radius:8px;padding:10px;width:100%" placeholder="Concept, caption ideas, who to tell first…" oninput="_grow(this)" onchange="babyPlanSet(\'note\',this.value)">'+_esc(ap.note||'')+'</textarea>'
+      +'</div>';
+  }
+  // ── Baby gifting ──
+  h+='<div class="baby-sec">Baby brand gifting &amp; PR</div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:26%">Brand</th><th style="width:30%">Item</th><th style="width:16%">Date</th><th>Notes</th><th style="width:30px"></th></tr></thead><tbody>';
+  if(!b.gifting.length) h+='<tr><td colspan="5" style="text-align:center;color:var(--text-faint);padding:14px">Track prams, skincare, baby brands as they start sending things.</td></tr>';
+  b.gifting.forEach(g=>{ h+='<tr><td><input class="jt-in" value="'+_esc(g.brand||'')+'" placeholder="Brand" onchange="babyEdit(\'gifting\',\''+g.id+'\',\'brand\',this.value)"></td>'
+      +'<td><input class="jt-in" value="'+_esc(g.item||'')+'" placeholder="What they sent" onchange="babyEdit(\'gifting\',\''+g.id+'\',\'item\',this.value)"></td>'
+      +'<td><input class="jt-in" type="date" value="'+_esc(g.date||'')+'" onchange="babyEditR(\'gifting\',\''+g.id+'\',\'date\',this.value)"></td>'
+      +'<td><textarea class="jt-ta" rows="1" placeholder="—" oninput="_grow(this)" onchange="babyEdit(\'gifting\',\''+g.id+'\',\'note\',this.value)">'+_esc(g.note||'')+'</textarea></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyDel(\'gifting\',\''+g.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="babyAdd(\'gifting\',{brand:\'\',item:\'\',date:\'\',note:\'\'})">+ Add gifting</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── Bump journal ──
+  h+='<div class="baby-sec">Bump journal &amp; how I\'m feeling</div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:10%">Week</th><th style="width:16%">Date</th><th style="width:16%">Energy</th><th>Note</th><th style="width:30px"></th></tr></thead><tbody>';
+  const jr=b.journal.slice().sort((a,c)=>{const x=a.date||'',y=c.date||'';return x<y?1:x>y?-1:0;});
+  if(!jr.length) h+='<tr><td colspan="5" style="text-align:center;color:var(--text-faint);padding:14px">Weekly note + how you\'re feeling — great raw material for content later.</td></tr>';
+  jr.forEach(e=>{ const enO=[['','—'],['high','High ⚡'],['ok','OK'],['low','Low 😴'],['rough','Rough']].map(o=>'<option value="'+o[0]+'"'+(e.energy===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+    h+='<tr><td><input class="jt-in jt-num" style="text-align:left" value="'+(e.week!=null?e.week:'')+'" inputmode="numeric" placeholder="#" onchange="babyEdit(\'journal\',\''+e.id+'\',\'week\',this.value)"></td>'
+      +'<td><input class="jt-in" type="date" value="'+_esc(e.date||'')+'" onchange="babyEditR(\'journal\',\''+e.id+'\',\'date\',this.value)"></td>'
+      +'<td><select class="jt-in jt-sel" onchange="babyEdit(\'journal\',\''+e.id+'\',\'energy\',this.value)">'+enO+'</select></td>'
+      +'<td><textarea class="jt-ta" rows="1" placeholder="How you\'re feeling, symptoms, wins…" oninput="_grow(this)" onchange="babyEdit(\'journal\',\''+e.id+'\',\'note\',this.value)">'+_esc(e.note||'')+'</textarea></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyDel(\'journal\',\''+e.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  const nextWk=wi?wi.week:'';
+  h+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="babyAdd(\'journal\',{week:'+(nextWk||'null')+',date:new Date().toISOString().slice(0,10),energy:\'\',note:\'\'})">+ Add journal entry</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── Prep: checklists in columns ──
+  h+='<div class="baby-sec">Prep &amp; logistics</div>';
+  h+='<div class="bb-cols">';
+  h+=_babyChecklistCard('Hospital bag · mum','hospitalBag',b.hospitalBag);
+  h+=_babyChecklistCard('Hospital bag · baby','babyBag',b.babyBag);
+  h+='</div>';
+  // Baby budget / to-buy
+  h+='<div class="baby-sec" style="margin-top:22px">Baby budget &amp; big buys</div>';
+  let bTot=0,bGot=0; b.toBuy.forEach(i=>{const c=parseFloat(i.cost)||0;bTot+=c;if(i.done)bGot+=c;});
+  h+='<div class="baby-note">'+fmtMoney(bGot)+' of '+fmtMoney(bTot)+' sorted'+(bTot-bGot>0?' · '+fmtMoney(bTot-bGot)+' still to go':'')+'</div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:40px"></th><th style="width:50%">Item</th><th class="num" style="width:20%">Cost</th><th style="width:30px"></th></tr></thead><tbody>';
+  b.toBuy.forEach(i=>{ h+='<tr><td><div class="bb-box'+(i.done?' on':'')+'" style="margin:0 auto" onclick="babyToggle(\'toBuy\',\''+i.id+'\',\'done\')">'+(i.done?'✓':'')+'</div></td>'
+      +'<td><input class="jt-in'+(i.done?'" style="text-decoration:line-through;color:var(--text-faint)':'')+'" value="'+_esc(i.text||'')+'" placeholder="Item" onchange="babyEdit(\'toBuy\',\''+i.id+'\',\'text\',this.value)"></td>'
+      +'<td class="num"><input class="jt-in jt-num" value="'+(i.cost!=null?i.cost:'')+'" inputmode="decimal" placeholder="—" onchange="babyEditN(\'toBuy\',\''+i.id+'\',\'cost\',this.value)"></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyDel(\'toBuy\',\''+i.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="4"><button class="add-brand-btn" onclick="babyAdd(\'toBuy\',{text:\'\',cost:null,done:false})">+ Add item</button></td></tr>';
+  h+='</tbody></table></div>';
+  // Registry links + Name ideas
+  h+='<div class="bb-cols" style="margin-top:22px">';
+  // registry
+  let reg='<div><div class="baby-sec" style="margin-top:0">Registry &amp; wishlists</div><div class="card" style="padding:14px 16px">';
+  if(!b.registry.length) reg+='<div style="color:var(--text-faint);font-size:0.78rem;padding:6px 2px">Add links to your registry / wishlists.</div>';
+  b.registry.forEach(r=>{ reg+='<div class="bb-chkrow">'
+      +(r.url?'<a href="'+_esc(r.url)+'" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;font-size:0.9rem">↗</a>':'<span style="width:12px"></span>')
+      +'<input class="jt-in bb-txt" value="'+_esc(r.label||'')+'" placeholder="Label" onchange="babyEdit(\'registry\',\''+r.id+'\',\'label\',this.value)">'
+      +'<input class="jt-in bb-txt" value="'+_esc(r.url||'')+'" placeholder="https://…" onchange="babyEditR(\'registry\',\''+r.id+'\',\'url\',this.value)">'
+      +'<span class="bb-del" onclick="babyDel(\'registry\',\''+r.id+'\')">×</span></div>'; });
+  reg+='<button class="add-brand-btn" style="margin-top:8px" onclick="babyAdd(\'registry\',{label:\'\',url:\'\'})">+ Add link</button></div></div>';
+  h+=reg;
+  // names
+  let nm='<div><div class="baby-sec" style="margin-top:0">Name ideas <span class="hint">you + partner votes</span></div><div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:38%">Name</th><th style="width:22%">For</th><th>Dom</th><th>Partner</th><th style="width:30px"></th></tr></thead><tbody>';
+  if(!b.names.length) nm+='<tr><td colspan="5" style="text-align:center;color:var(--text-faint);padding:12px">Shortlist some names 💭</td></tr>';
+  b.names.forEach(n=>{ const gO=[['girl','Girl'],['boy','Boy'],['either','Either']].map(o=>'<option value="'+o[0]+'"'+(n.gender===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+    nm+='<tr><td><input class="jt-in" value="'+_esc(n.name||'')+'" placeholder="Name" onchange="babyEdit(\'names\',\''+n.id+'\',\'name\',this.value)"></td>'
+      +'<td><select class="jt-in jt-sel" onchange="babyEdit(\'names\',\''+n.id+'\',\'gender\',this.value)">'+gO+'</select></td>'
+      +'<td><div class="name-vote"><button class="'+(n.domVote?'on':'')+'" onclick="babyToggle(\'names\',\''+n.id+'\',\'domVote\')">♥</button></div></td>'
+      +'<td><div class="name-vote"><button class="'+(n.partnerVote?'on':'')+'" onclick="babyToggle(\'names\',\''+n.id+'\',\'partnerVote\')">♥</button></div></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyDel(\'names\',\''+n.id+'\')">×</span></td></tr>'; });
+  nm+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="babyAdd(\'names\',{name:\'\',gender:\'either\',domVote:false,partnerVote:false})">+ Add name</button></td></tr>';
+  nm+='</tbody></table></div></div>';
+  h+=nm;
+  h+='</div>';
+  el.innerHTML=h; _growAll(el);
+}
+function _babyChecklistCard(title,key,items){
+  const done=items.filter(i=>i.done).length;
+  let h='<div><div class="baby-sec" style="margin-top:0">'+title+' <span class="hint">'+done+'/'+items.length+'</span></div><div class="card" style="padding:12px 16px">';
+  items.forEach(i=>{ h+='<div class="bb-chkrow'+(i.done?' done':'')+'">'
+      +'<div class="bb-box'+(i.done?' on':'')+'" onclick="babyToggle(\''+key+'\',\''+i.id+'\',\'done\')">'+(i.done?'✓':'')+'</div>'
+      +'<input class="jt-in bb-txt" value="'+_esc(i.text||'')+'" onchange="babyEdit(\''+key+'\',\''+i.id+'\',\'text\',this.value)">'
+      +'<span class="bb-del" onclick="babyDel(\''+key+'\',\''+i.id+'\')">×</span></div>'; });
+  h+='<button class="add-brand-btn" style="margin-top:8px" onclick="babyAdd(\''+key+'\',{text:\'\',done:false})">+ Add item</button></div></div>';
+  return h;
+}
 // ── Ad Usage tracker (paid usage rights that expire) ──
 function _adUsage(){ try{return JSON.parse(localStorage.getItem('dom_ad_usage')||'[]');}catch(e){return [];} }
 function _saveAdUsage(a){ return _safeSet('dom_ad_usage',JSON.stringify(a)); }
@@ -5315,10 +5601,12 @@ async function boot(){
   renderAdUsage();
   renderFurniture();
   renderPipeline();
+  renderBaby();
   renderSydneyContacts();
   renderSydneyTrips();
   _enableSyncPush();                        // start tracking edits AFTER hydration
   _seedPipeline();                          // one-time: brands from the 30 Oct follow-up list
+  _seedBaby();                              // one-time: seed baby tab defaults, then render
   _setSave('','Saved');                     // baseline: nothing to save yet
   if(pull.ok && !pull.hadData) saveNow(true); // seed empty server with current local state
 }
