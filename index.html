@@ -315,6 +315,22 @@ body{font-family:var(--font);color:var(--text);min-height:100vh;overflow-x:hidde
 .runway-stat .v{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--black)}
 .runway-stat .l{font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);margin-top:5px}
 .runway-in{border:1px solid var(--glass-border);background:#fff;border-radius:8px;padding:7px 10px;font-family:var(--font);font-size:0.82rem;color:var(--text);width:120px}
+.bcal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bcal-nav{width:30px;height:30px;border-radius:8px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.5);cursor:pointer;font-size:1.05rem;line-height:1;color:var(--text);transition:all .15s}
+.bcal-nav:hover{background:#fff;border-color:rgba(28,27,27,0.22)}
+.bcal-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--black);min-width:150px;text-align:center}
+.bcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.bcal-dow{font-size:0.55rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);text-align:center;padding:2px 0;font-weight:600}
+.bcal-cell{min-height:72px;border:1px solid var(--glass-border-subtle);border-radius:9px;background:rgba(255,255,255,0.4);padding:5px;cursor:pointer;transition:background .15s;overflow:hidden}
+.bcal-cell:hover{background:rgba(255,255,255,0.8)}
+.bcal-cell.empty{border:none;background:transparent;cursor:default}
+.bcal-cell.today{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.bcal-dnum{font-size:0.6rem;color:var(--text-muted);font-weight:700;margin-bottom:3px}
+.bcal-cell.today .bcal-dnum{color:var(--teal)}
+.bcal-chip{font-size:0.52rem;color:#fff;border-radius:4px;padding:2px 5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;line-height:1.5}
+.bcal-chip.posted{opacity:0.55}
+.bcal-more{font-size:0.5rem;color:var(--text-faint);padding-left:2px}
+@media(max-width:640px){.bcal-grid{gap:3px}.bcal-cell{min-height:50px;padding:3px;border-radius:7px}.bcal-dnum{font-size:0.55rem;margin-bottom:2px}.bcal-chip{font-size:0.46rem;padding:1px 3px}.bcal-title{font-size:0.9rem;min-width:110px}}
 .addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .addon-card{display:flex;flex-direction:column}
 .addon-list{display:flex;flex-direction:column;gap:5px;margin:10px 0}
@@ -3413,7 +3429,7 @@ function _babyDefault(){
   const mk=(a)=>a.map((t,i)=>({id:'seed-'+i+'-'+Math.floor(Math.random()*1e6),text:t,done:false}));
   return {
     dueDate:'', nickname:'', announced:false,
-    announcePlan:{platforms:'',date:'',note:''},
+    announcePlan:{platforms:'',date:'',note:''}, calendar:[],
     leave:{target:null,monthly:null,weeks:null,start:''},
     milestones:[
       ['Dating scan','','',false],['12-week scan','','',false],['Gender reveal','','',false],
@@ -3554,18 +3570,10 @@ function renderBaby(){
   });
   h+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="babyAdd(\'content\',{text:\'\',tri:\'any\',status:\'idea\',note:\'\'})">+ Add idea</button></td></tr>';
   h+='</tbody></table></div>';
-  // ── Announcement planner (only if not announced yet) ──
-  if(!b.announced){
-    const ap=b.announcePlan||{};
-    h+='<div class="baby-sec">Announcement planner</div>';
-    h+='<div class="card" style="padding:20px"><div class="baby-note" style="margin-top:0">Plan the reveal before you go public — toggle "Announced" up top once it\'s live.</div>'
-      +'<div class="baby-setup" style="margin:0;border:none;background:transparent;padding:0">'
-      +'<label>Platforms <input class="runway-in" style="width:200px" value="'+_esc(ap.platforms||'')+'" placeholder="IG, TikTok, Substack…" onchange="babyPlanSet(\'platforms\',this.value)"></label>'
-      +'<label>Planned date <input type="date" value="'+_esc(ap.date||'')+'" onchange="babyPlanSet(\'date\',this.value)"></label>'
-      +'</div>'
-      +'<textarea class="jt-ta" rows="2" style="margin-top:12px;border:1px solid var(--glass-border);background:#fff;border-radius:8px;padding:10px;width:100%" placeholder="Concept, caption ideas, who to tell first…" oninput="_grow(this)" onchange="babyPlanSet(\'note\',this.value)">'+_esc(ap.note||'')+'</textarea>'
-      +'</div>';
-  }
+  // ── Content calendar (platform + content idea per post) ──
+  h+='<div class="baby-sec">Content calendar <span class="hint">plan your posts</span></div>';
+  h+='<div class="baby-note">Schedule baby content across IG, TikTok &amp; more. Tap any day to add a post, pick a platform and a content idea. Mark your reveal post with a ⭐.</div>';
+  h+='<div class="card" style="padding:18px"><div id="baby-cal-sec"></div></div>';
   // ── Baby gifting ──
   h+='<div class="baby-sec">Baby brand gifting &amp; PR</div>';
   h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:26%">Brand</th><th style="width:30%">Item</th><th style="width:16%">Date</th><th>Notes</th><th style="width:30px"></th></tr></thead><tbody>';
@@ -3637,6 +3645,71 @@ function renderBaby(){
   h+=nm;
   h+='</div>';
   el.innerHTML=h; _growAll(el);
+  _renderBabyCalSection();
+}
+// ── Baby content calendar ──
+let _babyCalRef=null;
+const BABY_PLAT={ig:['Instagram','#c2559b'],tiktok:['TikTok','#1c1b1b'],both:['IG + TikTok','#7a5570'],reel:['Reel','#b8863b'],story:['Story','#3f5872'],substack:['Substack','#d06a2c'],youtube:['YouTube','#c0392b'],other:['Other','#6b6862']};
+function _babyCal(b){ if(!Array.isArray(b.calendar))b.calendar=[]; return b.calendar; }
+function babyCalAdd(date){ const b=_baby(); const id='cal-'+Date.now()+'-'+Math.floor(Math.random()*1000); _babyCal(b).push({id,date:date||'',platform:'ig',idea:'',status:'idea',note:'',announce:false}); if(date){const dt=new Date(date+'T00:00:00'); if(!isNaN(dt))_babyCalRef={y:dt.getFullYear(),m:dt.getMonth()};} _saveBaby(b); _renderBabyCalSection(); setTimeout(()=>{const el=document.querySelector('[data-cal-idea="'+id+'"]');if(el)el.focus();},40); }
+function babyCalEdit(id,f,v){ const b=_baby(); const it=_babyCal(b).find(x=>x.id===id); if(!it)return; it[f]=v; _saveBaby(b); }            // text — no re-render
+function babyCalEditR(id,f,v){ const b=_baby(); const it=_babyCal(b).find(x=>x.id===id); if(!it)return; it[f]=v; if(f==='date'&&v){const dt=new Date(v+'T00:00:00'); if(!isNaN(dt))_babyCalRef={y:dt.getFullYear(),m:dt.getMonth()};} _saveBaby(b); _renderBabyCalSection(); }
+function babyCalToggle(id,f){ const b=_baby(); const it=_babyCal(b).find(x=>x.id===id); if(!it)return; it[f]=!it[f]; _saveBaby(b); _renderBabyCalSection(); }
+function babyCalDel(id){ const b=_baby(); b.calendar=_babyCal(b).filter(x=>x.id!==id); _saveBaby(b); _renderBabyCalSection(); }
+function babyCalNav(delta){ if(!_babyCalRef){const n=new Date();_babyCalRef={y:n.getFullYear(),m:n.getMonth()};} let m=_babyCalRef.m+delta,y=_babyCalRef.y; if(m<0){m=11;y--;} if(m>11){m=0;y++;} _babyCalRef={y,m}; _renderBabyCalSection(); }
+function _babyScrollCal(id){ const el=document.querySelector('[data-cal-row="'+id+'"]'); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.style.transition='background .3s'; const o=el.style.background; el.style.background='rgba(240,168,64,0.20)'; setTimeout(()=>el.style.background=o,1300); } }
+function _renderBabyCalSection(){
+  const host=document.getElementById('baby-cal-sec'); if(!host)return;
+  const b=_baby();
+  // one-time migration of the old announcement planner into a starred post
+  if(b.announcePlan && !b._calMigrated){ const ap=b.announcePlan; if(ap.date||ap.note||ap.platforms){ _babyCal(b).push({id:'cal-migrated',date:ap.date||'',platform:'both',idea:'Pregnancy announcement 🎉',status:'idea',note:[ap.platforms,ap.note].filter(Boolean).join(' · '),announce:true}); } b._calMigrated=true; _saveBaby(b); }
+  const cal=_babyCal(b);
+  if(!_babyCalRef){ const base=b.dueDate?new Date(b.dueDate+'T00:00:00'):new Date(); const n=isNaN(base)?new Date():new Date(); _babyCalRef={y:n.getFullYear(),m:n.getMonth()}; }
+  const {y,m}=_babyCalRef;
+  const first=new Date(y,m,1); const startDow=(first.getDay()+6)%7; // Mon=0
+  const daysIn=new Date(y,m+1,0).getDate();
+  const monthName=first.toLocaleString('en-AU',{month:'long',year:'numeric'});
+  const todayStr=new Date().toISOString().slice(0,10);
+  const byDate={}; cal.forEach(p=>{ if(p.date){(byDate[p.date]=byDate[p.date]||[]).push(p);} });
+  let h='';
+  h+='<datalist id="baby-ideas">'+(b.content||[]).map(c=>'<option value="'+_esc(c.text||'')+'"></option>').join('')+'</datalist>';
+  // calendar header + grid
+  h+='<div class="bcal-head"><button class="bcal-nav" onclick="babyCalNav(-1)" aria-label="Previous month">‹</button>'
+    +'<div class="bcal-title">'+monthName+'</div>'
+    +'<button class="bcal-nav" onclick="babyCalNav(1)" aria-label="Next month">›</button>'
+    +'<button class="btn" style="margin-left:auto" onclick="babyCalAdd(\'\')">+ Add post</button></div>';
+  h+='<div class="bcal-grid">';
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>h+='<div class="bcal-dow">'+d+'</div>');
+  for(let i=0;i<startDow;i++) h+='<div class="bcal-cell empty"></div>';
+  for(let d=1;d<=daysIn;d++){
+    const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const posts=byDate[ds]||[];
+    h+='<div class="bcal-cell'+(ds===todayStr?' today':'')+'" onclick="babyCalAdd(\''+ds+'\')" title="Add a post on this day"><div class="bcal-dnum">'+d+'</div>';
+    posts.slice(0,3).forEach(p=>{ const pm=BABY_PLAT[p.platform]||BABY_PLAT.other; const lbl=(p.idea||pm[0]); h+='<div class="bcal-chip'+(p.status==='posted'?' posted':'')+'" style="background:'+pm[1]+'" onclick="event.stopPropagation();_babyScrollCal(\''+p.id+'\')" title="'+_esc(pm[0]+(p.idea?' · '+p.idea:''))+'">'+(p.announce?'⭐':'')+_esc(lbl)+'</div>'; });
+    if(posts.length>3) h+='<div class="bcal-more">+'+(posts.length-3)+' more</div>';
+    h+='</div>';
+  }
+  h+='</div>';
+  // schedule table (all posts, soonest first)
+  const platOpts=(sel)=>Object.keys(BABY_PLAT).map(k=>'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+BABY_PLAT[k][0]+'</option>').join('');
+  const stOpts=(sel)=>[['idea','Idea'],['scheduled','Scheduled'],['posted','Posted']].map(o=>'<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>').join('');
+  const rows=cal.slice().sort((a,c)=>{const x=a.date||'9999',z=c.date||'9999';return x<z?-1:x>z?1:0;});
+  h+='<div class="jt-wrap" style="margin-top:16px"><table class="jt"><thead><tr><th style="width:15%">Date</th><th style="width:14%">Platform</th><th style="width:30%">Content idea</th><th style="width:13%">Status</th><th style="width:44px" title="Announcement">⭐</th><th>Notes</th><th style="width:30px"></th></tr></thead><tbody>';
+  if(!rows.length) h+='<tr><td colspan="7" style="text-align:center;color:var(--text-faint);padding:14px">No posts planned yet — tap a day above or “+ Add post”.</td></tr>';
+  rows.forEach(p=>{ const dl=_followDaysLeft(p.date); let when='';
+    if(dl!=null&&p.status!=='posted'){ if(dl<0)when=''; else if(dl===0)when=' · today'; else if(dl<=7)when=' · in '+dl+'d'; }
+    const stC=p.status==='posted'?'pipe-won':p.status==='scheduled'?'st-to-invoice':'';
+    h+='<tr data-cal-row="'+p.id+'">'
+      +'<td><input class="jt-in" type="date" value="'+_esc(p.date||'')+'" onchange="babyCalEditR(\''+p.id+'\',\'date\',this.value)">'+(when?'<div style="font-size:0.55rem;color:#b8863b;padding-left:8px">'+when.replace(/^ · /,'')+'</div>':'')+'</td>'
+      +'<td><select class="jt-in jt-sel" onchange="babyCalEditR(\''+p.id+'\',\'platform\',this.value)">'+platOpts(p.platform||'ig')+'</select></td>'
+      +'<td><input class="jt-in" list="baby-ideas" data-cal-idea="'+p.id+'" value="'+_esc(p.idea||'')+'" placeholder="Select or type an idea" onchange="babyCalEdit(\''+p.id+'\',\'idea\',this.value)"></td>'
+      +'<td><select class="jt-in jt-sel '+stC+'" onchange="babyCalEditR(\''+p.id+'\',\'status\',this.value)">'+stOpts(p.status||'idea')+'</select></td>'
+      +'<td style="text-align:center"><div class="bb-box'+(p.announce?' on':'')+'" style="margin:0 auto" title="Mark as the announcement" onclick="babyCalToggle(\''+p.id+'\',\'announce\')">'+(p.announce?'⭐':'')+'</div></td>'
+      +'<td><textarea class="jt-ta" rows="1" placeholder="Caption, concept, hook…" oninput="_grow(this)" onchange="babyCalEdit(\''+p.id+'\',\'note\',this.value)">'+_esc(p.note||'')+'</textarea></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="babyCalDel(\''+p.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  host.innerHTML=h; _growAll(host);
 }
 function _babyChecklistCard(title,key,items){
   const done=items.filter(i=>i.done).length;
