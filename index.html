@@ -331,6 +331,38 @@ body{font-family:var(--font);color:var(--text);min-height:100vh;overflow-x:hidde
 .bcal-chip.posted{opacity:0.55}
 .bcal-more{font-size:0.5rem;color:var(--text-faint);padding-left:2px}
 @media(max-width:640px){.bcal-grid{gap:3px}.bcal-cell{min-height:50px;padding:3px;border-radius:7px}.bcal-dnum{font-size:0.55rem;margin-bottom:2px}.bcal-chip{font-size:0.46rem;padding:1px 3px}.bcal-title{font-size:0.9rem;min-width:110px}}
+/* ── 2027 Strategy tab ── */
+.strat-hero{background:linear-gradient(135deg,rgba(236,240,250,0.6),rgba(250,236,228,0.55));border:1px solid var(--glass-border);border-radius:var(--radius);padding:22px 24px;margin-bottom:6px;box-shadow:var(--glass-shadow)}
+.strat-hero .eyebrow{font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-faint);font-weight:700;margin-bottom:7px}
+.strat-hero textarea{width:100%;border:none;background:transparent;resize:none;font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--black);line-height:1.35;outline:none;overflow:hidden;field-sizing:content}
+.strat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:6px}
+.goal-card{display:flex;flex-direction:column;gap:9px;padding:18px}
+.goal-card .gc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.goal-card .gc-plat{font-family:var(--serif);font-size:1.1rem;font-weight:600;color:var(--black);display:flex;align-items:center;gap:7px}
+.goal-card .gc-ins{display:flex;gap:8px;flex-wrap:wrap}
+.goal-card .gc-ins label{font-size:0.58rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-faint);font-weight:600;display:flex;flex-direction:column;gap:3px}
+.gc-ms{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.gc-ms span{font-size:0.58rem;background:rgba(28,27,27,0.05);border-radius:20px;padding:3px 9px;color:var(--text-muted);font-weight:600}
+.pillar-card{border-left:4px solid var(--teal);padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.pillar-card .pc-top{display:flex;align-items:center;gap:8px}
+.pillar-card .pc-name{flex:1;border:none;background:transparent;font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--black);outline:none}
+.pillar-card .pc-cad{font-size:0.58rem;background:rgba(28,27,27,0.05);border-radius:20px;padding:3px 9px;color:var(--text-muted);font-weight:700;letter-spacing:0.03em}
+.pillar-card textarea{border:none;background:transparent;resize:none;font-size:0.76rem;color:var(--text-secondary);line-height:1.5;outline:none;overflow:hidden;width:100%;field-sizing:content}
+.flow-steps{display:flex;flex-direction:column;gap:0}
+.flow-step{display:flex;gap:13px;align-items:flex-start;padding:2px 0;position:relative}
+.flow-step .fs-num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:0.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;position:relative;z-index:1}
+.flow-step .fs-line{position:absolute;left:12px;top:26px;bottom:-14px;width:2px;background:rgba(28,27,27,0.1)}
+.flow-step .fs-body{flex:1;padding-bottom:16px;position:relative}
+.flow-step:last-child .fs-body{padding-bottom:0}
+.flow-step textarea{width:100%;border:none;background:transparent;resize:none;font-size:0.8rem;color:var(--text);line-height:1.5;outline:none;overflow:hidden;font-weight:500;field-sizing:content}
+.lev-done .jt-in{text-decoration:line-through;color:var(--text-faint)}
+.tag{font-size:0.56rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.tag-pass{background:rgba(76,97,71,0.14);color:#4c6147}
+.rm-card{padding:16px 18px;border-top:3px solid var(--teal)}
+.rm-card .rm-q{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+.rm-card .rm-title{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--black);margin:2px 0 4px;border:none;background:transparent;outline:none;width:100%}
+.rm-card .rm-leave{font-size:0.56rem;font-weight:700;background:rgba(194,85,155,0.14);color:#a8437f;border-radius:20px;padding:2px 8px;letter-spacing:0.03em}
+.rm-card textarea{width:100%;border:none;background:transparent;resize:none;font-size:0.75rem;color:var(--text-secondary);line-height:1.55;outline:none;overflow:hidden;field-sizing:content}
 .addon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .addon-card{display:flex;flex-direction:column}
 .addon-list{display:flex;flex-direction:column;gap:5px;margin:10px 0}
@@ -527,6 +559,7 @@ select.form-input{cursor:pointer;background:#1a1a1a}
     <nav class="sidebar-nav">
       <div class="nav-item active" data-tab="finances-snapshot"><span class="nav-icon">◑</span><span>Finances Snapshot</span></div>
       <div class="nav-item" data-tab="baby"><span class="nav-icon">👶</span><span>Baby</span></div>
+      <div class="nav-item" data-tab="strategy"><span class="nav-icon">🎯</span><span>2027 Strategy</span></div>
       <div class="nav-item" data-tab="calendar"><span class="nav-icon">▤</span><span>Calendar</span></div>
       <div class="nav-item" data-tab="clients"><span class="nav-icon">▦</span><span>Client Database</span></div>
       <div class="nav-item" data-tab="sydney"><span class="nav-icon">✈</span><span>Sydney Meetings</span></div>
@@ -897,6 +930,15 @@ select.form-input{cursor:pointer;background:#1a1a1a}
       <div id="baby-content"></div>
     </div>
 
+    <!-- ═══ 2027 STRATEGY TAB ═══ -->
+    <div class="tab-panel" id="tab-strategy">
+      <div class="section-header">
+        <h2>2027 Strategy</h2>
+      </div>
+      <p class="section-lead">Your game plan for the year — content pillars, follower &amp; income goals with timelines, and a roadmap built around one idea: earn more without working more. Every styling reel becomes evergreen, shoppable, automated income.</p>
+      <div id="strategy-content"></div>
+    </div>
+
   </main>
 </div>
 
@@ -1098,7 +1140,7 @@ function switchTab(tab){
   const navItem=document.querySelector('.nav-item[data-tab="'+tab+'"]');
   if(navItem) navItem.classList.add('active');
   const panel=document.getElementById('tab-'+tab);
-  if(panel) panel.classList.add('active');
+  if(panel){ panel.classList.add('active'); try{ panel.querySelectorAll('textarea').forEach(t=>_grow(t)); }catch(e){} }
   document.querySelector('.sidebar').classList.remove('open');
 }
 document.querySelectorAll('.nav-item').forEach(item=>{
@@ -3721,6 +3763,233 @@ function _babyChecklistCard(title,key,items){
   h+='<button class="add-brand-btn" style="margin-top:8px" onclick="babyAdd(\''+key+'\',{text:\'\',done:false})">+ Add item</button></div></div>';
   return h;
 }
+// ════════════════════════════════════════
+// 2027 STRATEGY  (dashboard-only; localStorage blob dom_strat2027)
+// ════════════════════════════════════════
+function _stratDefault(){
+  const id=(p,i)=>p+'-seed-'+i;
+  return {
+    vision:'Earn more in 2027 while working less — turn every styling reel into evergreen, shoppable ShopMy income, raise my rates, and build recurring revenue that carries me through maternity leave.',
+    ig:{current:null,target:null,by:'2027-12-31'},
+    tiktok:{current:null,target:null,by:'2027-12-31'},
+    incomeGoal:600000,
+    streams:[
+      ['Brand deals','not passive',300000,0,false,'Fewer, higher-paid deals + usage/exclusivity fees — raise the rate card, not the volume.'],
+      ['ShopMy affiliate',' ',120000,0,true,'The big lever. Every reel shoppable + Meta auto-DM = passive commission 24/7, even on old posts.'],
+      ['Second-hand / resale',' ',40000,0,false,'Designer resale + wardrobe clear-outs. High margin, low effort.'],
+      ['Substack (paid tier)',' ',60000,0,true,'Recurring monthly subscriptions — income decoupled from posting volume.'],
+      ['Digital products',' ',50000,0,true,'Capsule-wardrobe guide / presets / lookbooks. Build once, sells forever.'],
+      ['Ambassador retainers',' ',30000,0,true,'Convert gifting into monthly retainers — predictable, locked-in income.']
+    ].map((r,i)=>({id:id('str',i),name:r[0],target:r[2],current:r[3],passive:r[4],note:r[5]})),
+    pillars:[
+      ['Styling & outfit reels','3–4 reels/wk','The money engine. Outfit formulas, "1 piece 3 ways", GRWM, seasonal edits — every reel shoppable via ShopMy.','#1a1a1a'],
+      ['Second-hand & resale','1–2/wk','Designer resale, "thrift with me", wardrobe clear-outs. Sustainable angle + high margin.','#4c6147'],
+      ['Motherhood & bump','2–3/wk','Pregnancy journey, bump styling, maternity & baby brands — a whole new audience and brand category.','#c2559b'],
+      ['Real life & BTS','2/wk + daily stories','Creator business, day-in-the-life, Substack, relatable moments — builds the trust that converts to sales.','#b8863b'],
+      ['Travel & lifestyle','campaign-based','Aspirational @dom.overseas trips, hotel & outfit edits, "what I packed" — great for gifting & tourism deals.','#3f5872']
+    ].map((r,i)=>({id:id('pil',i),name:r[0],cadence:r[1],desc:r[2],color:r[3]})),
+    levers:[
+      ['Add a ShopMy link + pinned "comment WORD for links" to EVERY reel — new and old','High','Low'],
+      ['Set up Meta / ManyChat keyword auto-DM so links send themselves 24/7','High','Med'],
+      ['Batch-shoot a month of reels in 1–2 days instead of filming weekly','High','Med'],
+      ['Repurpose every shoot → IG + TikTok + Stories + Substack + Pinterest','High','Low'],
+      ['Reactivate affiliate links on your top 20 old viral reels','Med','Low'],
+      ['Raise brand rates + add usage/exclusivity fees; take fewer, bigger deals','High','Low'],
+      ['Launch the Substack paid tier for recurring monthly income','High','Med'],
+      ['Build 1 evergreen digital product (capsule guide / presets)','Med','High'],
+      ['Create 3–5 evergreen styling formats and re-share the winners quarterly','Med','Low']
+    ].map((r,i)=>({id:id('lev',i),text:r[0],impact:r[1],effort:r[2],done:false})),
+    flywheel:[
+      'Batch-film a styling reel — trending audio, a strong first-frame hook, outfits pre-planned.',
+      'Post it. Caption + pinned comment: "comment STYLE and I\'ll send the links 🤍".',
+      'Meta auto-DM (IG native or ManyChat) instantly replies with your ShopMy link.',
+      'Follower taps through and shops → you earn ShopMy commission — no manual DMs.',
+      'The reel stays up = evergreen. It keeps auto-DMing and earning for months.',
+      'Monthly: check ShopMy top earners → reshoot / boost the proven winners.'
+    ].map((t,i)=>({id:id('flw',i),text:t})),
+    roadmap:[
+      ['Q1 · Jan–Mar','Automate & lay foundations','ShopMy on every reel, set up Meta auto-DM, build the batch-shoot system, pregnancy announcement wave, refresh the rate card.'],
+      ['Q2 · Apr–Jun','Scale & diversify','Launch Substack paid tier + first digital product, grow the bump audience, lock in H2 brand campaigns early while you can film.'],
+      ['Q3 · Jul–Sep','Leave-proof the income','Lean on batched + evergreen content. Passive ShopMy / Substack / products carry income while you shoot as little as possible.'],
+      ['Q4 · Oct–Dec','Relaunch & peak season','Holiday gifting season = highest brand budgets. "Back from leave" content, end-of-year push to the income goal.']
+    ].map((r,i)=>({id:id('rm',i),q:r[0],title:r[1],focus:r[2]})),
+    brands:[
+      ['Zimmermann','Fashion','Wishlist'],['Aje','Fashion','Wishlist'],
+      ['Mecca','Beauty','Wishlist'],['Seed Heritage','Baby & kids','Wishlist'],
+      ['Bonds Baby','Baby & kids','Wishlist'],['A luxury hotel group','Travel','Wishlist']
+    ].map((r,i)=>({id:id('br',i),name:r[0],cat:r[1],status:r[2]})),
+    kpis:[
+      ['Saves per reel','',''],['Shares per reel','',''],
+      ['ShopMy link clicks / month','',''],['ShopMy conversion %','',''],
+      ['Revenue per 1,000 views','',''],['Substack signups / month','','']
+    ].map((r,i)=>({id:id('kpi',i),metric:r[0],target:r[1],note:r[2]})),
+    ideas:[
+      'Close-friends "early access" styling list → funnel to Substack paid',
+      'Pin a "start here" reel that sells your best ShopMy picks',
+      'Monthly GRWM / collab with another creator (audience swap)',
+      'Seasonal capsule "edits" (summer / winter) as a repeatable evergreen series',
+      'Turn top Substack posts into reels and vice versa',
+      'Keep a "shop my feed" link-in-bio that\'s always current'
+    ].map((t,i)=>({id:id('idea',i),text:t,done:false}))
+  };
+}
+function _strat(){ try{const r=localStorage.getItem('dom_strat2027'); return r?JSON.parse(r):_stratDefault();}catch(e){return _stratDefault();} }
+function _saveStrat(s){ return _safeSet('dom_strat2027',JSON.stringify(s)); }
+function _seedStrategy(){ try{ if(localStorage.getItem('dom_strat2027')==null){ localStorage.setItem('dom_strat2027',JSON.stringify(_stratDefault())); } }catch(e){} renderStrategy(); }
+function _stratList(s,k){ if(!Array.isArray(s[k]))s[k]=[]; return s[k]; }
+function stratSet(f,v){ const s=_strat(); s[f]=v; _saveStrat(s); }                                         // text — no re-render
+function stratSocialSet(p,f,v){ const s=_strat(); s[p]=s[p]||{}; s[p][f]=(f==='by'?v:(v===''?null:v)); _saveStrat(s); renderStrategy(); }
+function stratGoalSet(v){ const s=_strat(); s.incomeGoal=(v===''?null:v); _saveStrat(s); renderStrategy(); }
+function stratAdd(k,extra){ const s=_strat(); const id=k+'-'+Date.now()+'-'+Math.floor(Math.random()*1000); _stratList(s,k).push(Object.assign({id},extra||{})); _saveStrat(s); renderStrategy(); }
+function stratEdit(k,id,f,v){ const s=_strat(); const it=_stratList(s,k).find(x=>x.id===id); if(!it)return; it[f]=v; _saveStrat(s); }      // text — no re-render
+function stratEditR(k,id,f,v){ const s=_strat(); const it=_stratList(s,k).find(x=>x.id===id); if(!it)return; it[f]=v; _saveStrat(s); renderStrategy(); }
+function stratNum(k,id,f,v){ const s=_strat(); const it=_stratList(s,k).find(x=>x.id===id); if(!it)return; it[f]=(v===''?null:parseFloat(v)); _saveStrat(s); renderStrategy(); }
+function stratToggle(k,id,f){ const s=_strat(); const it=_stratList(s,k).find(x=>x.id===id); if(!it)return; it[f]=!it[f]; _saveStrat(s); renderStrategy(); }
+function stratDel(k,id){ const s=_strat(); s[k]=_stratList(s,k).filter(x=>x.id!==id); _saveStrat(s); renderStrategy(); }
+function _fmtN(n){ return Number(n||0).toLocaleString('en-AU'); }
+function _stratMilestones(cur,tgt){ cur=parseFloat(cur); tgt=parseFloat(tgt); if(isNaN(cur)||isNaN(tgt)||tgt===cur)return []; const labs=['Mar','Jun','Sep','Dec']; const out=[]; for(let i=1;i<=4;i++)out.push({label:labs[i-1],val:Math.round(cur+(tgt-cur)*i/4)}); return out; }
+function _stratLeaveQuarter(){ try{ const b=_baby(); const d=(b.leave&&b.leave.start)?b.leave.start:(b.dueDate||''); if(!d)return null; const dt=new Date(d+'T00:00:00'); if(isNaN(dt)||dt.getFullYear()!==2027)return null; return Math.floor(dt.getMonth()/3)+1; }catch(e){ return null; } }
+function _goalCard(s,plat,label,icon){
+  const g=s[plat]||{}; const cur=parseFloat(g.current), tgt=parseFloat(g.target);
+  const pct=(!isNaN(cur)&&!isNaN(tgt)&&tgt>0)?Math.min(100,cur/tgt*100):0;
+  const ms=_stratMilestones(g.current,g.target);
+  let h='<div class="card goal-card"><div class="gc-head"><div class="gc-plat">'+icon+' '+label+'</div></div>'
+    +'<div class="gc-ins">'
+    +'<label>Followers now<input class="runway-in" style="width:110px" inputmode="numeric" value="'+(g.current!=null?g.current:'')+'" placeholder="e.g. 85000" onchange="stratSocialSet(\''+plat+'\',\'current\',this.value)"></label>'
+    +'<label>2027 target<input class="runway-in" style="width:110px" inputmode="numeric" value="'+(g.target!=null?g.target:'')+'" placeholder="e.g. 150000" onchange="stratSocialSet(\''+plat+'\',\'target\',this.value)"></label>'
+    +'</div>';
+  if(!isNaN(cur)&&!isNaN(tgt)&&tgt>0){
+    h+='<div class="goal-track" style="margin:2px 0 0"><div class="goal-fill" style="width:'+pct.toFixed(1)+'%"></div></div>'
+      +'<div class="goal-sub">'+_fmtN(cur)+' / '+_fmtN(tgt)+' · '+pct.toFixed(0)+'% · +'+_fmtN(Math.max(0,tgt-cur))+' to go</div>';
+    if(ms.length){ h+='<div class="gc-ms">'+ms.map(m=>'<span>'+m.label+' · '+_fmtN(m.val)+'</span>').join('')+'</div>'; }
+  } else {
+    h+='<div class="goal-sub">Pop in your current &amp; target counts to see the climb and quarterly checkpoints.</div>';
+  }
+  h+='</div>';
+  return h;
+}
+function renderStrategy(){
+  const el=document.getElementById('strategy-content'); if(!el)return;
+  const s=_strat();
+  let h='';
+  // ── North star ──
+  h+='<div class="strat-hero"><div class="eyebrow">North star · 2027</div>'
+    +'<textarea rows="2" oninput="_grow(this)" onchange="stratSet(\'vision\',this.value)" placeholder="Your one-line mission for the year…">'+_esc(s.vision||'')+'</textarea></div>';
+  // ── Follower goals ──
+  h+='<div class="baby-sec">Following goals <span class="hint">Instagram &amp; TikTok · by end 2027</span></div>';
+  h+='<div class="strat-grid">'+_goalCard(s,'ig','Instagram','◎')+_goalCard(s,'tiktok','TikTok','♪')+'</div>';
+  // ── Content pillars ──
+  h+='<div class="baby-sec">Content pillars <span class="hint">what you post &amp; how often</span></div>';
+  h+='<div class="baby-note">Your 5 recurring themes. Styling reels are the money engine; the rest build the audience and trust that convert to sales.</div>';
+  h+='<div class="strat-grid">';
+  (s.pillars||[]).forEach(p=>{
+    h+='<div class="pillar-card" style="border-left-color:'+(p.color||'var(--teal)')+'">'
+      +'<div class="pc-top"><input class="pc-name" value="'+_esc(p.name||'')+'" placeholder="Pillar" onchange="stratEdit(\'pillars\',\''+p.id+'\',\'name\',this.value)">'
+      +'<input class="pc-cad" style="border:none;outline:none;max-width:130px;text-align:right" value="'+_esc(p.cadence||'')+'" placeholder="cadence" onchange="stratEdit(\'pillars\',\''+p.id+'\',\'cadence\',this.value)">'
+      +'<span class="del-row" onclick="stratDel(\'pillars\',\''+p.id+'\')" title="Remove">×</span></div>'
+      +'<textarea rows="2" oninput="_grow(this)" onchange="stratEdit(\'pillars\',\''+p.id+'\',\'desc\',this.value)" placeholder="What it\'s for…">'+_esc(p.desc||'')+'</textarea></div>';
+  });
+  h+='</div><button class="add-brand-btn" style="margin-top:8px" onclick="stratAdd(\'pillars\',{name:\'\',cadence:\'\',desc:\'\',color:\'#6b6862\'})">+ Add pillar</button>';
+  // ── Income goals ──
+  const streams=s.streams||[]; let plannedT=0,bookedT=0,passiveT=0;
+  streams.forEach(st=>{ const t=parseFloat(st.target)||0,c=parseFloat(st.current)||0; plannedT+=t; bookedT+=c; if(st.passive)passiveT+=t; });
+  const goal=parseFloat(s.incomeGoal)||0; const passPct=plannedT?Math.round(passiveT/plannedT*100):0;
+  const denom=goal||plannedT; const gpct=denom?Math.min(100,bookedT/denom*100):0;
+  h+='<div class="baby-sec">Income goals <span class="hint">by stream · the passive share is the point</span></div>';
+  h+='<div class="card" style="padding:20px">';
+  h+='<div class="baby-setup" style="margin:0 0 14px;border:none;background:transparent;padding:0">'
+    +'<label>2027 income goal $ <input class="runway-in" inputmode="numeric" value="'+(s.incomeGoal!=null?s.incomeGoal:'')+'" placeholder="600000" onchange="stratGoalSet(this.value)"></label>'
+    +'</div>';
+  h+='<div class="runway-grid">'
+    +'<div class="card runway-stat"><div class="v">'+(goal?fmtMoney(goal):'—')+'</div><div class="l">2027 goal</div></div>'
+    +'<div class="card runway-stat"><div class="v">'+fmtMoney(plannedT)+'</div><div class="l">Planned across streams</div></div>'
+    +'<div class="card runway-stat"><div class="v">'+fmtMoney(bookedT)+'</div><div class="l">Booked so far</div></div>'
+    +'<div class="card runway-stat"><div class="v" style="color:#4c6147">'+passPct+'%</div><div class="l">Passive / recurring</div></div>'
+    +'</div>';
+  if(denom){ h+='<div class="goal-track" style="margin-top:2px"><div class="goal-fill" style="width:'+gpct.toFixed(1)+'%"></div></div>'
+    +'<div class="goal-sub">'+gpct.toFixed(0)+'% of '+(goal?'goal':'plan')+' booked · '+fmtMoney(passiveT)+' of the plan is passive income</div>'; }
+  h+='<div class="jt-wrap" style="margin-top:14px"><table class="jt"><thead><tr><th style="width:24%">Income stream</th><th class="num" style="width:13%">Target</th><th class="num" style="width:13%">Booked</th><th style="width:10%">Passive?</th><th>How</th><th style="width:30px"></th></tr></thead><tbody>';
+  streams.forEach(st=>{
+    h+='<tr><td><input class="jt-in" value="'+_esc(st.name||'')+'" placeholder="Stream" onchange="stratEdit(\'streams\',\''+st.id+'\',\'name\',this.value)"></td>'
+      +'<td class="num"><input class="jt-in jt-num" inputmode="decimal" value="'+(st.target!=null?st.target:'')+'" onchange="stratNum(\'streams\',\''+st.id+'\',\'target\',this.value)"></td>'
+      +'<td class="num"><input class="jt-in jt-num" inputmode="decimal" value="'+(st.current!=null?st.current:'')+'" onchange="stratNum(\'streams\',\''+st.id+'\',\'current\',this.value)"></td>'
+      +'<td style="text-align:center"><div class="bb-box'+(st.passive?' on':'')+'" style="margin:0 auto" onclick="stratToggle(\'streams\',\''+st.id+'\',\'passive\')">'+(st.passive?'✓':'')+'</div></td>'
+      +'<td><textarea class="jt-ta" rows="1" placeholder="—" oninput="_grow(this)" onchange="stratEdit(\'streams\',\''+st.id+'\',\'note\',this.value)">'+_esc(st.note||'')+'</textarea></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="stratDel(\'streams\',\''+st.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="6"><button class="add-brand-btn" onclick="stratAdd(\'streams\',{name:\'\',target:null,current:null,passive:false,note:\'\'})">+ Add stream</button></td></tr>';
+  h+='</tbody></table></div></div>';
+  // ── Levers: more money, same work ──
+  h+='<div class="baby-sec">More money, same work <span class="hint">the realistic levers</span></div>';
+  h+='<div class="baby-note">Tick these off through the year. Each one grows income without adding shoots — automation, repurposing, higher rates and recurring revenue.</div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:36px"></th><th>Lever</th><th style="width:12%">Impact</th><th style="width:12%">Effort</th><th style="width:30px"></th></tr></thead><tbody>';
+  const io=v=>['High','Med','Low'].map(o=>'<option'+(v===o?' selected':'')+'>'+o+'</option>').join('');
+  (s.levers||[]).forEach(l=>{
+    h+='<tr class="'+(l.done?'lev-done':'')+'"><td><div class="bb-box'+(l.done?' on':'')+'" style="margin:0 auto" onclick="stratToggle(\'levers\',\''+l.id+'\',\'done\')">'+(l.done?'✓':'')+'</div></td>'
+      +'<td><input class="jt-in" value="'+_esc(l.text||'')+'" placeholder="Lever" onchange="stratEdit(\'levers\',\''+l.id+'\',\'text\',this.value)"></td>'
+      +'<td><select class="jt-sel" onchange="stratEditR(\'levers\',\''+l.id+'\',\'impact\',this.value)">'+io(l.impact)+'</select></td>'
+      +'<td><select class="jt-sel" onchange="stratEditR(\'levers\',\''+l.id+'\',\'effort\',this.value)">'+io(l.effort)+'</select></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="stratDel(\'levers\',\''+l.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="5"><button class="add-brand-btn" onclick="stratAdd(\'levers\',{text:\'\',impact:\'High\',effort:\'Low\',done:false})">+ Add lever</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── The flywheel ──
+  h+='<div class="baby-sec">The viral-reel money flywheel <span class="hint">styling reel → ShopMy → Meta auto-DM</span></div>';
+  h+='<div class="baby-note">Your dream loop, step by step. Set it up once and each reel keeps earning on autopilot — the core of "more income without more work".</div>';
+  h+='<div class="card" style="padding:20px"><div class="flow-steps">';
+  const fw=s.flywheel||[];
+  fw.forEach((st,i)=>{
+    h+='<div class="flow-step"><div class="fs-num">'+(i+1)+'</div>'+(i<fw.length-1?'<div class="fs-line"></div>':'')
+      +'<div class="fs-body"><textarea rows="1" oninput="_grow(this)" onchange="stratEdit(\'flywheel\',\''+st.id+'\',\'text\',this.value)" placeholder="Step…">'+_esc(st.text||'')+'</textarea>'
+      +'<span class="del-row" style="position:absolute;top:0;right:0" onclick="stratDel(\'flywheel\',\''+st.id+'\')" title="Remove">×</span></div></div>';
+  });
+  h+='</div><button class="add-brand-btn" style="margin-top:6px" onclick="stratAdd(\'flywheel\',{text:\'\'})">+ Add step</button></div>';
+  // ── Roadmap ──
+  const lq=_stratLeaveQuarter();
+  h+='<div class="baby-sec">2027 roadmap <span class="hint">quarter by quarter</span></div>';
+  if(lq) h+='<div class="baby-note">🍼 Your maternity leave lands in <b>Q'+lq+'</b> — that quarter is built to run on passive &amp; batched income.</div>';
+  h+='<div class="strat-grid">';
+  (s.roadmap||[]).forEach((r,i)=>{
+    const isLeave=lq&&(i+1)===lq;
+    h+='<div class="card rm-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="rm-q">'+_esc(r.q||('Q'+(i+1)))+'</span>'+(isLeave?'<span class="rm-leave">🍼 Maternity leave</span>':'')+'</div>'
+      +'<input class="rm-title" value="'+_esc(r.title||'')+'" placeholder="Theme" onchange="stratEdit(\'roadmap\',\''+r.id+'\',\'title\',this.value)">'
+      +'<textarea rows="3" oninput="_grow(this)" onchange="stratEdit(\'roadmap\',\''+r.id+'\',\'focus\',this.value)" placeholder="Focus for the quarter…">'+_esc(r.focus||'')+'</textarea></div>';
+  });
+  h+='</div>';
+  // ── Dream brands ──
+  h+='<div class="baby-sec">Dream brands 2027 <span class="hint">who you want to work with</span></div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:34%">Brand</th><th style="width:26%">Category</th><th style="width:22%">Status</th><th style="width:30px"></th></tr></thead><tbody>';
+  const bso=v=>['Wishlist','Pitched','In talks','Won'].map(o=>'<option'+(v===o?' selected':'')+'>'+o+'</option>').join('');
+  (s.brands||[]).forEach(b=>{
+    h+='<tr><td><input class="jt-in" value="'+_esc(b.name||'')+'" placeholder="Brand" onchange="stratEdit(\'brands\',\''+b.id+'\',\'name\',this.value)"></td>'
+      +'<td><input class="jt-in" value="'+_esc(b.cat||'')+'" placeholder="Category" onchange="stratEdit(\'brands\',\''+b.id+'\',\'cat\',this.value)"></td>'
+      +'<td><select class="jt-sel" onchange="stratEditR(\'brands\',\''+b.id+'\',\'status\',this.value)">'+bso(b.status)+'</select></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="stratDel(\'brands\',\''+b.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="4"><button class="add-brand-btn" onclick="stratAdd(\'brands\',{name:\'\',cat:\'\',status:\'Wishlist\'})">+ Add brand</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── KPIs ──
+  h+='<div class="baby-sec">KPIs that matter <span class="hint">not vanity metrics</span></div>';
+  h+='<div class="card jt-wrap"><table class="jt"><thead><tr><th style="width:34%">Metric</th><th style="width:20%">Target</th><th>Notes</th><th style="width:30px"></th></tr></thead><tbody>';
+  (s.kpis||[]).forEach(k=>{
+    h+='<tr><td><input class="jt-in" value="'+_esc(k.metric||'')+'" placeholder="Metric" onchange="stratEdit(\'kpis\',\''+k.id+'\',\'metric\',this.value)"></td>'
+      +'<td><input class="jt-in" value="'+_esc(k.target||'')+'" placeholder="—" onchange="stratEdit(\'kpis\',\''+k.id+'\',\'target\',this.value)"></td>'
+      +'<td><textarea class="jt-ta" rows="1" placeholder="—" oninput="_grow(this)" onchange="stratEdit(\'kpis\',\''+k.id+'\',\'note\',this.value)">'+_esc(k.note||'')+'</textarea></td>'
+      +'<td class="reorder-cell"><span class="del-row" onclick="stratDel(\'kpis\',\''+k.id+'\')" title="Remove">×</span></td></tr>';
+  });
+  h+='<tr class="add-row"><td colspan="4"><button class="add-brand-btn" onclick="stratAdd(\'kpis\',{metric:\'\',target:\'\',note:\'\'})">+ Add KPI</button></td></tr>';
+  h+='</tbody></table></div>';
+  // ── Ideas parking lot ──
+  h+='<div class="baby-sec">Ideas parking lot <span class="hint">more ways to grow</span></div>';
+  h+='<div class="card" style="padding:12px 16px">';
+  (s.ideas||[]).forEach(i=>{ h+='<div class="bb-chkrow'+(i.done?' done':'')+'">'
+      +'<div class="bb-box'+(i.done?' on':'')+'" onclick="stratToggle(\'ideas\',\''+i.id+'\',\'done\')">'+(i.done?'✓':'')+'</div>'
+      +'<input class="jt-in bb-txt" value="'+_esc(i.text||'')+'" onchange="stratEdit(\'ideas\',\''+i.id+'\',\'text\',this.value)">'
+      +'<span class="bb-del" onclick="stratDel(\'ideas\',\''+i.id+'\')">×</span></div>'; });
+  h+='<button class="add-brand-btn" style="margin-top:8px" onclick="stratAdd(\'ideas\',{text:\'\',done:false})">+ Add idea</button></div>';
+  el.innerHTML=h;
+  el.querySelectorAll('textarea').forEach(t=>_grow(t));
+}
 // ── Ad Usage tracker (paid usage rights that expire) ──
 function _adUsage(){ try{return JSON.parse(localStorage.getItem('dom_ad_usage')||'[]');}catch(e){return [];} }
 function _saveAdUsage(a){ return _safeSet('dom_ad_usage',JSON.stringify(a)); }
@@ -5675,11 +5944,13 @@ async function boot(){
   renderFurniture();
   renderPipeline();
   renderBaby();
+  renderStrategy();
   renderSydneyContacts();
   renderSydneyTrips();
   _enableSyncPush();                        // start tracking edits AFTER hydration
   _seedPipeline();                          // one-time: brands from the 30 Oct follow-up list
   _seedBaby();                              // one-time: seed baby tab defaults, then render
+  _seedStrategy();                          // one-time: seed 2027 strategy defaults, then render
   _setSave('','Saved');                     // baseline: nothing to save yet
   if(pull.ok && !pull.hadData) saveNow(true); // seed empty server with current local state
 }
